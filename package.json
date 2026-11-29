@@ -1,0 +1,31 @@
+{
+  "name": "eng-major",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Học tiếng Anh chuyên ngành AI, Data Science và Quant Finance qua tài liệu thật",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "content:audit": "tsx scripts/audit-content.ts",
+    "prebuild": "npm run content:audit",
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.4",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  }
+}
