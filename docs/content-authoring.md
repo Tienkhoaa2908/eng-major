@@ -55,7 +55,7 @@ Thêm bài vào `content/lessons/index.ts`. Mở bài trong trình duyệt, đi 
 
 | arXiv | Nội dung | Gợi ý bài |
 |---|---|---|
-| 2102.12736 | Blanchet et al. — điền giá trị thiếu cho lợi suất, look-ahead bias, posterior Bayes | 8 |
+| 2102.12736 | Blanchet et al. — điền giá trị thiếu cho lợi suất, look-ahead bias, posterior Bayes (đã dùng ở bài 8) | 8 |
 | 2504.12266 | Pareek & Ghosh — copula động cho tối ưu danh mục, đuôi dày | 40 |
 | 2404.11722 | He et al. — bid–ask spread, đuôi dày, ARMA-GARCH | 48, 51 |
 | 2511.08571 | Singha et al. — trend/momentum trên futures vàng, walk-forward, Kelly, chi phí (đã dùng ở bài 4) | 53, 56 |
@@ -63,3 +63,7 @@ Thêm bài vào `content/lessons/index.ts`. Mở bài trong trình duyệt, đi 
 | 2611.14539 | Gençay — deflation trong vòng tìm kiếm, overfitting backtest | 57 |
 | 2603.02357 | Liu & Luger — VaR dựa trên phân vị | 59 |
 | 2302.08829 | Smerlak — Sharpe và đuôi dày (đã dùng ở bài 2) | 39 |
+| 2105.00121 | Lee et al. — Lux, trực quan hoá trong dataframe (đã dùng ở bài 7) | 7, 9 |
+| 1904.02101 | Staniak & Biecek — autoEDA (đã dùng ở bài 9) | 9 |
+| 2305.04838 | Kai Ren — kiểm định CAPM, Fama–French trên A-share; CC0 (đã dùng ở bài 10) | 10, 41 |
+| 2601.07131 | Kang — feature engineering thắng học sâu khi dự báo dòng tiền (đã dùng ở bài 11) | 11, 55 |
