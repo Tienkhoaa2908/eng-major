@@ -95,10 +95,19 @@ Thêm bài vào `content/lessons/index.ts`. Mở bài trong trình duyệt, đi 
 | 2506.12543 | Srećković et al. — khoảng cách Adam–SGD và batch size (đã dùng ở bài 19) | 19 |
 | 2302.06112 | Kim et al. — vị trí đặt dropout với batch norm (đã dùng ở bài 20) | 20 |
 | 2611.23723 | Chen et al. — truy xuất biểu đồ giá tương tự, dự báo lợi suất (đã dùng ở bài 21) | 21 |
-| 2507.01964 | Ojo & Okafor — LSTM \"90% accuracy\" trên NSE, dùng để đọc phản biện (đã dùng ở bài 22) | 22 |
+| 2507.01964 | Ojo & Okafor — LSTM "90% accuracy" trên NSE, dùng để đọc phản biện (đã dùng ở bài 22) | 22 |
 | 2605.23962 | Coolsaet et al. — pre-train Transformer trên chỉ số rồi fine-tune từng mã (đã dùng ở bài 23) | 23, 30 |
 | 2405.12990 | Sharkey & Treleaven — BERT vs GPT cho tín hiệu hàng hoá | 27 |
 | 2109.12621 | Ramos-Pérez et al. — Multi-Transformer dự báo biến động S&P | 48 |
+| 2601.13260 | Alqahtani et al. — tokenizer là quyết định thiết kế cốt lõi (đã dùng ở bài 24) | 24 |
+| 2108.00480 | Rahimikia et al. — embedding tin tài chính dự báo biến động (đã dùng ở bài 25) | 25, 48 |
+| 2410.00024 | Arshad et al. — tin đa ngôn ngữ, NER, cảm xúc trên sàn Pakistan (đã dùng ở bài 26) | 26 |
+| 2412.19245 | Kirtac & Germano — LLM chấm cảm xúc tin, Sharpe long-short; CC0 (đã dùng ở bài 27) | 27, 55 |
+| 2408.00724 | Wu et al. — inference scaling laws (đã dùng ở bài 28) | 28 |
+| 2505.00985 | Goel et al. — lập luận cho downscaling (đã dùng ở bài 28) | 28 |
+| 2510.13157 | Khatuya et al. — FINDER, program-of-thought cho FinQA (đã dùng ở bài 29) | 29, 34 |
+| 2306.17519 | Rajpoot & Parikh — in-context learning trích quan hệ tài chính | 33 |
 
 Sách **Dive into Deep Learning** (d2l-ai/d2l-en, văn bản CC BY-SA 4.0; tác giả Aston Zhang, Zachary C. Lipton, Mu Li, Alexander J. Smola) dùng làm nguồn mức A thứ hai cho các bài học sâu và NLP: lấy file markdown trong repo, bỏ khối code, `:cite:` và `:numref:`, ghi rõ việc đã làm vào `note`.
 
+Tài liệu **Hugging Face Transformers** (huggingface/transformers, Apache-2.0) dùng cho các bài NLP/LLM: lấy file trong `docs/source/en/`, bỏ liên kết, khối code, thẻ `<Youtube>`, khung TIP/WARNING.
