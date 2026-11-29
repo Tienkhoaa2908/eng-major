@@ -74,7 +74,7 @@ Thêm bài vào `content/lessons/index.ts`. Mở bài trong trình duyệt, đi 
 |---|---|---|
 | 2102.12736 | Blanchet et al. — điền giá trị thiếu cho lợi suất, look-ahead bias, posterior Bayes (đã dùng ở bài 8) | 8 |
 | 2504.12266 | Pareek & Ghosh — copula động cho tối ưu danh mục, đuôi dày | 40 |
-| 2404.11722 | He et al. — bid–ask spread, đuôi dày, ARMA-GARCH | 48, 51 |
+| 2404.11722 | He et al. — bid–ask spread, đuôi dày, ARMA-GARCH (đã dùng ở bài 51) | 48, 51 |
 | 2511.08571 | Singha et al. — trend/momentum trên futures vàng, walk-forward, Kelly, chi phí (đã dùng ở bài 4) | 53, 56 |
 | 2608.27734 | Gençay — đánh giá trung thực chiến lược do LLM tìm, look-ahead, deflated Sharpe | 35, 57 |
 | 2611.14539 | Gençay — deflation trong vòng tìm kiếm, overfitting backtest | 57 |
@@ -123,7 +123,11 @@ Thêm bài vào `content/lessons/index.ts`. Mở bài trong trình duyệt, đi 
 | 2408.12863 | Bie, Diebold, He & Li — cây hồi quy, chuyển chế độ vĩ mô cho đường cong lợi suất (đã dùng ở bài 43) | 43 |
 | 2505.08100 | Belenko & Vosorov — rủi ro thanh lý DeFi bằng GBM (đã dùng ở bài 44) | 44 |
 | 2305.02446 | Olofsson, Grafström & Lundström — local pivotal method giảm phương sai; CC0 (đã dùng ở bài 45) | 45, 59 |
-| 2009.12129 | Chen, Chen & Härdle — ARIMA-GARCH cho họ chỉ số CRIX | 47, 48 |
+| 2009.12129 | Chen, Chen & Härdle — ARIMA-GARCH cho họ chỉ số CRIX (đã dùng ở bài 47) | 47, 48 |
+| 2110.09489 | Nybo — GARCH hay ANN theo mức biến động của ngành (đã dùng ở bài 48) | 48 |
+| 2402.06642 | Zhao et al. — GARCH-NN, đưa stylized facts vào mạng nơ-ron (đã dùng ở bài 48) | 48 |
+| 2512.12420 | Lucius et al. — deep hedging bằng RL, có chi phí giao dịch (đã dùng ở bài 50) | 50, 60 |
+| 2307.08853 | Ampountolas — ARIMA, ETS-ANN, kNN trên thị trường châu Âu và Bitcoin | 47, 53 |
 | 2404.16449 | Phân tích hiệu quả thị trường bằng bộ lọc Kalman (có thị trường Việt Nam) | 52 |
 
 Sách **Dive into Deep Learning** (d2l-ai/d2l-en, văn bản CC BY-SA 4.0; tác giả Aston Zhang, Zachary C. Lipton, Mu Li, Alexander J. Smola) dùng làm nguồn mức A thứ hai cho các bài học sâu và NLP: lấy file markdown trong repo, bỏ khối code, `:cite:` và `:numref:`, ghi rõ việc đã làm vào `note`.
@@ -135,3 +139,5 @@ Tài liệu **PEFT**, **TRL** và **smolagents** (huggingface/peft, huggingface/
 Module 7 dùng thêm tài liệu **PyPortfolioOpt** (robertmartin8/PyPortfolioOpt, MIT, tác giả Robert Andrew Martin) và README **QuantStats** (ranaroussi/quantstats, Apache-2.0). Trang investor.gov không dùng vì chưa xác minh được tuyên bố bản quyền.
 
 Module 8 dùng phương pháp luận đường cong lợi suất của **Bộ Tài chính Mỹ** (tác phẩm của chính phủ Mỹ, public domain) và docstring **scipy.stats.qmc** (scipy/scipy, BSD-3-Clause).
+
+Module 9 dùng `docs/source/tsa.rst` của **statsmodels** (BSD-3-Clause) và trang giới thiệu của thư viện **arch** (bashtage/arch, giấy phép NCSA / University of Illinois, tác giả Kevin Sheppard). Bài 49 và 50 chỉ dùng Wikipedia vì không tìm được paper CC về hợp đồng tương lai phù hợp trình độ; bài 50 thêm abstract 2512.12420.

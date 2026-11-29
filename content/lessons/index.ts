@@ -44,6 +44,12 @@ import { lesson42 } from "./42-bonds-duration";
 import { lesson43 } from "./43-interest-rates-yield-curve";
 import { lesson44 } from "./44-brownian-motion-ito";
 import { lesson45 } from "./45-monte-carlo";
+import { lesson46 } from "./46-stationarity-autocorrelation";
+import { lesson47 } from "./47-arima-forecasting";
+import { lesson48 } from "./48-garch-volatility";
+import { lesson49 } from "./49-futures-options";
+import { lesson50 } from "./50-black-scholes-greeks";
+import { lesson51 } from "./51-market-microstructure";
 
 // Bài đã soạn. Thêm bài mới: tạo file NN-<id>.ts rồi import vào đây (giữ thứ tự số bài).
 export const lessons: Lesson[] = [
@@ -92,4 +98,10 @@ export const lessons: Lesson[] = [
   lesson43,
   lesson44,
   lesson45,
+  lesson46,
+  lesson47,
+  lesson48,
+  lesson49,
+  lesson50,
+  lesson51,
 ];
