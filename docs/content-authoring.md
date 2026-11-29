@@ -92,3 +92,13 @@ Thêm bài vào `content/lessons/index.ts`. Mở bài trong trình duyệt, đi 
 | 1803.09514 | Sharma et al. — phân cụm cổ phiếu bằng KPCA/FPCA (đã dùng ở bài 17) | 17, 54 |
 | 2602.00080 | Sheppert — GT-Score chống overfitting chiến lược | 57 |
 | 2608.26106 | Chen — dự báo hướng SPY, walk-forward, XGBoost vs logistic | 15, 56 |
+| 2506.12543 | Srećković et al. — khoảng cách Adam–SGD và batch size (đã dùng ở bài 19) | 19 |
+| 2302.06112 | Kim et al. — vị trí đặt dropout với batch norm (đã dùng ở bài 20) | 20 |
+| 2611.23723 | Chen et al. — truy xuất biểu đồ giá tương tự, dự báo lợi suất (đã dùng ở bài 21) | 21 |
+| 2507.01964 | Ojo & Okafor — LSTM \"90% accuracy\" trên NSE, dùng để đọc phản biện (đã dùng ở bài 22) | 22 |
+| 2605.23962 | Coolsaet et al. — pre-train Transformer trên chỉ số rồi fine-tune từng mã (đã dùng ở bài 23) | 23, 30 |
+| 2405.12990 | Sharkey & Treleaven — BERT vs GPT cho tín hiệu hàng hoá | 27 |
+| 2109.12621 | Ramos-Pérez et al. — Multi-Transformer dự báo biến động S&P | 48 |
+
+Sách **Dive into Deep Learning** (d2l-ai/d2l-en, văn bản CC BY-SA 4.0; tác giả Aston Zhang, Zachary C. Lipton, Mu Li, Alexander J. Smola) dùng làm nguồn mức A thứ hai cho các bài học sâu và NLP: lấy file markdown trong repo, bỏ khối code, `:cite:` và `:numref:`, ghi rõ việc đã làm vào `note`.
+

@@ -16,6 +16,12 @@ import { lesson14 } from "./14-cross-validation";
 import { lesson15 } from "./15-classification-metrics";
 import { lesson16 } from "./16-trees-ensembles";
 import { lesson17 } from "./17-clustering-pca";
+import { lesson18 } from "./18-neural-networks-backprop";
+import { lesson19 } from "./19-optimization-sgd-adam";
+import { lesson20 } from "./20-deep-learning-regularization";
+import { lesson21 } from "./21-convolutional-networks";
+import { lesson22 } from "./22-recurrent-networks";
+import { lesson23 } from "./23-attention-transformer";
 
 // Bài đã soạn. Thêm bài mới: tạo file NN-<id>.ts rồi import vào đây (giữ thứ tự số bài).
 export const lessons: Lesson[] = [
@@ -36,4 +42,10 @@ export const lessons: Lesson[] = [
   lesson15,
   lesson16,
   lesson17,
+  lesson18,
+  lesson19,
+  lesson20,
+  lesson21,
+  lesson22,
+  lesson23,
 ];
