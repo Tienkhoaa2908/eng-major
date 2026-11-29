@@ -107,7 +107,18 @@ Thêm bài vào `content/lessons/index.ts`. Mở bài trong trình duyệt, đi 
 | 2505.00985 | Goel et al. — lập luận cho downscaling (đã dùng ở bài 28) | 28 |
 | 2510.13157 | Khatuya et al. — FINDER, program-of-thought cho FinQA (đã dùng ở bài 29) | 29, 34 |
 | 2306.17519 | Rajpoot & Parikh — in-context learning trích quan hệ tài chính | 33 |
+| 2511.08621 | Caillaut et al. — LLM Pro Finance, instruction-tuned cho tài chính (đã dùng ở bài 30) | 30 |
+| 2611.17072 | Ashkboos et al. — LoRA, giữ năng lực chung khi thích nghi lĩnh vực (đã dùng ở bài 31) | 31 |
+| 2607.03248 | Wang et al. — alignment với dữ liệu ưu tiên nhiễu (đã dùng ở bài 32) | 32 |
+| 2611.03747 | Thai et al. (nhóm tác giả Việt Nam) — RAG cho thông tin chứng khoán (đã dùng ở bài 33) | 33 |
+| 2504.06293 | Haeri et al. — RiskEmbed, embedding fine-tune cho văn bản quản trị rủi ro (đã dùng ở bài 33) | 33, 59 |
+| 2602.00133 | Arora & Malpani — PredictionMarketBench, backtest agent có phí (đã dùng ở bài 34) | 34, 56 |
+| 2408.06361 | Ding et al. — khảo sát LLM agent trong giao dịch (đã dùng ở bài 34) | 34 |
+| 2609.04806 | Li & Liu — ảo giác con số sau fine-tune tài chính; CC BY-SA (đã dùng ở bài 35) | 35 |
+| 2605.29523 | Cho et al. — K-FinHallu, phát hiện hallucination RAG tài chính (đã dùng ở bài 35) | 35 |
 
 Sách **Dive into Deep Learning** (d2l-ai/d2l-en, văn bản CC BY-SA 4.0; tác giả Aston Zhang, Zachary C. Lipton, Mu Li, Alexander J. Smola) dùng làm nguồn mức A thứ hai cho các bài học sâu và NLP: lấy file markdown trong repo, bỏ khối code, `:cite:` và `:numref:`, ghi rõ việc đã làm vào `note`.
 
 Tài liệu **Hugging Face Transformers** (huggingface/transformers, Apache-2.0) dùng cho các bài NLP/LLM: lấy file trong `docs/source/en/`, bỏ liên kết, khối code, thẻ `<Youtube>`, khung TIP/WARNING.
+
+Tài liệu **PEFT**, **TRL** và **smolagents** (huggingface/peft, huggingface/trl, huggingface/smolagents — đều Apache-2.0) dùng cho module 6. Một số trang docs trích lại abstract của paper gốc (LoRA, DPO): **không** dùng phần trích đó, vì giấy phép của paper không đi theo giấy phép của docs.

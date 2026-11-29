@@ -28,6 +28,12 @@ import { lesson26 } from "./26-nlp-tasks";
 import { lesson27 } from "./27-pretraining-bert-gpt";
 import { lesson28 } from "./28-llm-scaling-laws";
 import { lesson29 } from "./29-prompting-in-context-learning";
+import { lesson30 } from "./30-fine-tuning-instruction";
+import { lesson31 } from "./31-peft-lora-qlora";
+import { lesson32 } from "./32-alignment-rlhf-dpo";
+import { lesson33 } from "./33-rag-vector-search";
+import { lesson34 } from "./34-agents-tool-use";
+import { lesson35 } from "./35-evaluation-hallucination";
 
 // Bài đã soạn. Thêm bài mới: tạo file NN-<id>.ts rồi import vào đây (giữ thứ tự số bài).
 export const lessons: Lesson[] = [
@@ -60,4 +66,10 @@ export const lessons: Lesson[] = [
   lesson27,
   lesson28,
   lesson29,
+  lesson30,
+  lesson31,
+  lesson32,
+  lesson33,
+  lesson34,
+  lesson35,
 ];
