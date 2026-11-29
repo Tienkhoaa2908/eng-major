@@ -20,3 +20,5 @@ Mỗi passage phải có metadata nguồn và giấy phép; xem `docs/research/s
 - `docs/research/sources.md` — nguồn tài liệu và giấy phép
 - `docs/research/reference-repos.md` — repo tham khảo
 - `docs/superpowers/specs/` — thiết kế đã duyệt
+- `docs/curriculum.md` — chương trình 60 bài
+- `docs/content-authoring.md` — quy trình soạn bài (bắt buộc đọc trước khi thêm nội dung)

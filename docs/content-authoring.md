@@ -1,0 +1,65 @@
+# Quy trình soạn một bài học
+
+Áp dụng cho mọi bài trong [chương trình 60 bài](curriculum.md). Bài mẫu chuẩn: `content/lessons/01-…` tới `06-…`.
+
+## 1. Lấy nguồn (≥3, đều mức A)
+
+```sh
+python scripts/sources/fetch_sources.py wiki-batch "Title 1|Title 2|Title 3"   # phần mở đầu + revision id
+python scripts/sources/fetch_sources.py wiki "Title" --section "Section name"  # một mục cụ thể
+python scripts/sources/fetch_sources.py arxiv 'abs:"keyword" AND cat:q-fin.*' --max 25   # chỉ in bài CC BY / BY-SA / CC0
+python scripts/sources/fetch_sources.py arxiv-id 2302.08829
+```
+
+Thứ tự đọc trong bài: (1) bách khoa — Wikipedia; (2) tài liệu ứng dụng — docs thư viện mã nguồn mở (xác minh LICENSE trong repo: BSD/MIT/Apache) hoặc tài liệu chính phủ Mỹ; (3) nghiên cứu — abstract arXiv có giấy phép CC. Có thể thêm reading thứ 4.
+
+Quy tắc:
+
+- **Không bao giờ** đoán tác giả, giấy phép, revision — chép từ dữ liệu script trả về.
+- Paper arXiv giấy phép `nonexclusive-distrib` (phần lớn paper nổi tiếng, ví dụ "Attention Is All You Need") **không** dùng làm reading; chỉ nhắc tên và link trong bài giảng.
+- Được: cắt đoạn, bỏ ký hiệu reStructuredText/markdown, bỏ ký tự vô hình (U+2060), viết công thức LaTeX thành chữ. Ghi việc đã làm vào `source.note`.
+- Không được: viết lại câu chữ của đoạn trích.
+- Wikipedia: `author: "Wikipedia contributors"`, `license: "CC BY-SA 4.0"`, ghi revision id trong `note`.
+
+## 2. Viết bài (schema `lib/content-types.ts`)
+
+| Phần | Yêu cầu |
+|---|---|
+| `objectivesVi` | 3–4 mục, động từ đo được |
+| `prerequisites` | id các bài số nhỏ hơn mà bài này thực sự cần (dùng để nhắc và để lấy câu đan xen) |
+| `readingSkill` + `readingSkillDetail` | đúng kỹ năng trong outline; giải thích VI có bảng/mẹo; 2–4 ví dụ **nguyên văn** từ readings |
+| `warmup` | 2 câu đoán trước, không tính điểm |
+| mỗi reading | `level` B1/B2/C1; 1–2 câu `guided` |
+| `lecture.vi` / `lecture.en` | cùng nội dung, hai ngôn ngữ; có bảng hoặc công thức KaTeX, **ít nhất một ví dụ có lời giải bằng số**, đoạn code Python ngắn nếu hợp, liên hệ quant/dự án VN30F; số liệu phải tự tính lại và đúng |
+| `quiz` | 6–8 câu, trộn dạng: multiple-choice, true-false-not-given, cloze, match-term, short-summary |
+| `glossary` | 8–10 thuật ngữ; `exampleSentence` là một câu **nguyên văn** trong reading và chứa thuật ngữ |
+
+Mọi `evidence` phải là đoạn **nguyên văn** trong readings (so khớp sau khi gộp khoảng trắng). Câu T/F/NG "not given" chỉ dùng khi đoạn văn thật sự không đề cập.
+
+## 3. Kiểm tra
+
+```sh
+npm run content:audit   # bắt lỗi nguồn, evidence, câu ví dụ, số câu quiz, tiên quyết
+npm test
+npm run build
+```
+
+Thêm bài vào `content/lessons/index.ts`. Mở bài trong trình duyệt, đi hết 8 bước, kiểm tra công thức hiển thị và từ được tô màu.
+
+## 4. Ghi chú
+
+- Paper ứng viên đã tìm được cho các bài sau: xem mục "Paper ứng viên" bên dưới; cập nhật khi tìm thêm.
+- Commit theo module: `content: module N lessons a-b`.
+
+### Paper ứng viên (CC BY 4.0, đã xác minh qua OAI-PMH)
+
+| arXiv | Nội dung | Gợi ý bài |
+|---|---|---|
+| 2102.12736 | Blanchet et al. — điền giá trị thiếu cho lợi suất, look-ahead bias, posterior Bayes | 8 |
+| 2504.12266 | Pareek & Ghosh — copula động cho tối ưu danh mục, đuôi dày | 40 |
+| 2404.11722 | He et al. — bid–ask spread, đuôi dày, ARMA-GARCH | 48, 51 |
+| 2511.08571 | Singha et al. — trend/momentum trên futures vàng, walk-forward, Kelly, chi phí (đã dùng ở bài 4) | 53, 56 |
+| 2608.27734 | Gençay — đánh giá trung thực chiến lược do LLM tìm, look-ahead, deflated Sharpe | 35, 57 |
+| 2611.14539 | Gençay — deflation trong vòng tìm kiếm, overfitting backtest | 57 |
+| 2603.02357 | Liu & Luger — VaR dựa trên phân vị | 59 |
+| 2302.08829 | Smerlak — Sharpe và đuôi dày (đã dùng ở bài 2) | 39 |
