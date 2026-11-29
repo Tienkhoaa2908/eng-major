@@ -120,6 +120,9 @@ Thêm bài vào `content/lessons/index.ts`. Mở bài trong trình duyệt, đi 
 | 2503.23221 | Rubilar-Torrealba et al. — mô hình hoá kỷ lục maximum drawdown (đã dùng ở bài 39) | 39 |
 | 2202.09939 | Uchiyama & Nakagawa — danh mục đa dạng hoá rủi ro theo nhân tố (đã dùng ở bài 40) | 40 |
 | 2112.03170 | Zhang et al. — FF năm nhân tố trên A-share (đã dùng ở bài 41) | 41, 55 |
+| 2408.12863 | Bie, Diebold, He & Li — cây hồi quy, chuyển chế độ vĩ mô cho đường cong lợi suất (đã dùng ở bài 43) | 43 |
+| 2505.08100 | Belenko & Vosorov — rủi ro thanh lý DeFi bằng GBM (đã dùng ở bài 44) | 44 |
+| 2305.02446 | Olofsson, Grafström & Lundström — local pivotal method giảm phương sai; CC0 (đã dùng ở bài 45) | 45, 59 |
 | 2009.12129 | Chen, Chen & Härdle — ARIMA-GARCH cho họ chỉ số CRIX | 47, 48 |
 | 2404.16449 | Phân tích hiệu quả thị trường bằng bộ lọc Kalman (có thị trường Việt Nam) | 52 |
 
@@ -130,3 +133,5 @@ Tài liệu **Hugging Face Transformers** (huggingface/transformers, Apache-2.0)
 Tài liệu **PEFT**, **TRL** và **smolagents** (huggingface/peft, huggingface/trl, huggingface/smolagents — đều Apache-2.0) dùng cho module 6. Một số trang docs trích lại abstract của paper gốc (LoRA, DPO): **không** dùng phần trích đó, vì giấy phép của paper không đi theo giấy phép của docs.
 
 Module 7 dùng thêm tài liệu **PyPortfolioOpt** (robertmartin8/PyPortfolioOpt, MIT, tác giả Robert Andrew Martin) và README **QuantStats** (ranaroussi/quantstats, Apache-2.0). Trang investor.gov không dùng vì chưa xác minh được tuyên bố bản quyền.
+
+Module 8 dùng phương pháp luận đường cong lợi suất của **Bộ Tài chính Mỹ** (tác phẩm của chính phủ Mỹ, public domain) và docstring **scipy.stats.qmc** (scipy/scipy, BSD-3-Clause).
