@@ -31,10 +31,45 @@ OPEN_LICENSES = (
 )
 
 
-def get(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return r.read()
+def get(url: str, retries: int = 5) -> bytes:
+    """GET có chờ và thử lại khi bị giới hạn tần suất (HTTP 429/503)."""
+    import urllib.error
+
+    for attempt in range(retries):
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 503) or attempt == retries - 1:
+                raise
+            wait = int(e.headers.get("Retry-After") or 0) or 5 * 2**attempt
+            print(f"[rate limited, waiting {wait}s]", file=sys.stderr)
+            time.sleep(min(wait, 120))
+    raise RuntimeError("unreachable")
+
+
+def wiki_batch(titles: list[str]) -> None:
+    """Phần mở đầu của nhiều bài Wikipedia trong 2 request; in mỗi bài một dòng JSON."""
+    api = "https://en.wikipedia.org/w/api.php?"
+    joined = "|".join(titles)
+    meta = json.loads(get(api + urllib.parse.urlencode({
+        "action": "query", "prop": "revisions|extracts", "rvprop": "ids", "exintro": 1, "explaintext": 1,
+        "exlimit": "max", "titles": joined, "format": "json", "redirects": 1,
+    })))
+    for page in meta["query"]["pages"].values():
+        if "missing" in page:
+            print(json.dumps({"title": page.get("title"), "missing": True}))
+            continue
+        text = page.get("extract", "")
+        print(json.dumps({
+            "title": page["title"],
+            "url": "https://en.wikipedia.org/wiki/" + urllib.parse.quote(page["title"].replace(" ", "_")),
+            "revid": page["revisions"][0]["revid"],
+            "license": "CC BY-SA 4.0",
+            "words": len(text.split()),
+            "text": text,
+        }, ensure_ascii=False))
 
 
 def wiki(title: str, section: str | None) -> None:
@@ -119,6 +154,8 @@ def arxiv_one(arxiv_id: str) -> None:
 
 
 def main() -> None:
+    # Windows mặc định ghi stdout bằng codepage cũ; ép UTF-8 để giữ ký tự như − ≤ é
+    sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
     w = sub.add_parser("wiki")
@@ -129,9 +166,13 @@ def main() -> None:
     a.add_argument("--max", type=int, default=30)
     o = sub.add_parser("arxiv-id")
     o.add_argument("id")
+    b = sub.add_parser("wiki-batch", help="nhiều tiêu đề, phân tách bằng |")
+    b.add_argument("titles")
     args = p.parse_args()
     if args.cmd == "wiki":
         wiki(args.title, args.section)
+    elif args.cmd == "wiki-batch":
+        wiki_batch([t.strip() for t in args.titles.split("|") if t.strip()])
     elif args.cmd == "arxiv":
         arxiv_search(args.query, args.max)
     else:

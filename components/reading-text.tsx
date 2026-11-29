@@ -7,7 +7,7 @@ import { useProgress } from "./progress-provider";
 
 type Segment = { kind: "term"; text: string; term: Term } | { kind: "word"; text: string } | { kind: "gap"; text: string };
 
-const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+import { termSource } from "@/lib/audit";
 
 function splitSentences(paragraph: string): string[] {
   return paragraph.split(/(?<=[.!?])\s+(?=[A-Z("“])/);
@@ -15,8 +15,8 @@ function splitSentences(paragraph: string): string[] {
 
 function segment(sentence: string, terms: Term[]): Segment[] {
   const sorted = [...terms].sort((a, b) => b.term.length - a.term.length);
-  // Khớp cả dạng số nhiều / chia động từ đơn giản: phase → phases, deploy → deployed
-  const re = sorted.length ? new RegExp(`\\b(${sorted.map((t) => escapeRe(t.term)).join("|")})(?:s|es|d|ed|ing)?\\b`, "gi") : null;
+  // Khớp cả dạng số nhiều / chia động từ đơn giản: phase → phases, deploy → deployed, probability → probabilities
+  const re = sorted.length ? new RegExp(`\\b(?:${sorted.map((t) => termSource(t.term)).join("|")})\\b`, "gi") : null;
   const out: Segment[] = [];
   const pushPlain = (s: string) => {
     for (const part of s.split(/([A-Za-z][A-Za-z'’-]*)/)) {
@@ -29,7 +29,7 @@ function segment(sentence: string, terms: Term[]): Segment[] {
     for (const m of sentence.matchAll(re)) {
       const idx = m.index ?? 0;
       pushPlain(sentence.slice(last, idx));
-      const term = sorted.find((t) => t.term.toLowerCase() === m[1].toLowerCase())!;
+      const term = sorted.find((t) => new RegExp(`^${termSource(t.term)}$`, "i").test(m[0]))!;
       out.push({ kind: "term", text: m[0], term });
       last = idx + m[0].length;
     }

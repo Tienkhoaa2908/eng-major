@@ -12,6 +12,17 @@ export const normalize = (s: string) =>
     .trim();
 const wordCount = (s: string) => normalize(s).split(" ").filter(Boolean).length;
 
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** Mẫu khớp một thuật ngữ kèm biến thể đơn giản: số nhiều, quá khứ, -ing, y → ies */
+export function termSource(term: string): string {
+  return escapeRe(term).replace(/y$/, "(?:y|ie)") + "(?:s|es|d|ed|ing)?";
+}
+
+export function termPattern(term: string, flags = ""): RegExp {
+  return new RegExp(`\\b${termSource(term)}\\b`, flags);
+}
+
 function auditQuestion(q: Question, at: string, corpus: string, errors: string[]) {
   if (!q.id) errors.push(`${at} question without id`);
   if (!q.prompt) errors.push(`${at} question ${q.id}: missing prompt`);
@@ -106,7 +117,7 @@ export function auditCurriculum(
       if (!corpus.includes(normalize(t.exampleSentence))) {
         errors.push(`${at} term ${t.id}: exampleSentence not found in readings`);
       }
-      if (!normalize(t.exampleSentence).toLowerCase().includes(normalize(t.term).toLowerCase())) {
+      if (!termPattern(t.term, "i").test(normalize(t.exampleSentence))) {
         errors.push(`${at} term ${t.id}: exampleSentence does not contain the term`);
       }
       if (!t.meaningVi || !t.definitionEn) errors.push(`${at} term ${t.id}: missing meaning`);
