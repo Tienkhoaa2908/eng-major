@@ -23,6 +23,32 @@ export function termPattern(term: string, flags = ""): RegExp {
   return new RegExp(`\\b${termSource(term)}\\b`, flags);
 }
 
+/** Đáp án ngắn (≤ 3 từ: số, tên riêng, thuật ngữ) không cần so độ dài. */
+export const SHORT_CHOICE_WORDS = 3;
+/** Đáp án đúng không được dài hơn trung bình phương án sai quá 35%. */
+export const MAX_CORRECT_TO_DISTRACTOR = 1.35;
+/** Phương án sai ngắn nhất phải dài ít nhất 60% đáp án đúng. */
+export const MIN_DISTRACTOR_TO_CORRECT = 0.6;
+
+/**
+ * Kiểm tra cấu trúc câu trắc nghiệm theo kiểu IELTS: đúng 4 phương án, không trùng,
+ * và độ dài cân bằng để người học không đoán được đáp án nhờ "câu dài nhất".
+ */
+export function choiceBalanceProblems(choices: string[], answer: number): string[] {
+  const out: string[] = [];
+  if (choices.length !== 4) out.push(`needs exactly 4 choices (has ${choices.length})`);
+  if (new Set(choices.map((c) => normalize(c).toLowerCase())).size !== choices.length) out.push("duplicate choices");
+  const words = choices.map(wordCount);
+  const correct = words[answer];
+  const others = words.filter((_, i) => i !== answer);
+  if (correct > SHORT_CHOICE_WORDS && others.length) {
+    const mean = others.reduce((a, b) => a + b, 0) / others.length;
+    if (correct > MAX_CORRECT_TO_DISTRACTOR * mean) out.push(`correct choice is much longer than the distractors (${correct} vs mean ${mean.toFixed(1)} words)`);
+    if (Math.min(...others) < MIN_DISTRACTOR_TO_CORRECT * correct) out.push(`a distractor is much shorter than the correct choice`);
+  }
+  return out;
+}
+
 function auditQuestion(q: Question, at: string, corpus: string, errors: string[]) {
   if (!q.id) errors.push(`${at} question without id`);
   if (!q.prompt) errors.push(`${at} question ${q.id}: missing prompt`);
@@ -30,8 +56,9 @@ function auditQuestion(q: Question, at: string, corpus: string, errors: string[]
   if (!q.evidence || !corpus.includes(normalize(q.evidence))) {
     errors.push(`${at} question ${q.id}: evidence not found in readings`);
   }
-  if (q.type === "multiple-choice" && (q.answer < 0 || q.answer >= q.choices.length)) {
-    errors.push(`${at} question ${q.id}: answer index out of range`);
+  if (q.type === "multiple-choice") {
+    if (q.answer < 0 || q.answer >= q.choices.length) errors.push(`${at} question ${q.id}: answer index out of range`);
+    for (const msg of choiceBalanceProblems(q.choices, q.answer)) errors.push(`${at} question ${q.id}: ${msg}`);
   }
   if (q.type === "cloze" && !q.prompt.includes("____")) {
     errors.push(`${at} question ${q.id}: cloze prompt needs ____`);

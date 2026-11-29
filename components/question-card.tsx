@@ -53,6 +53,12 @@ export function QuestionCard({
     [question],
   );
 
+  // Thứ tự hiển thị phương án: xáo cố định theo id câu, để đáp án đúng không luôn nằm ở A
+  const choiceOrder = useMemo(
+    () => (question.type === "multiple-choice" ? seededShuffle(question.choices.map((_, i) => i), hash(question.id + question.prompt)) : []),
+    [question],
+  );
+
   const submit = (r: Response) => {
     if (answered) return;
     setResponse(r);
@@ -72,13 +78,13 @@ export function QuestionCard({
 
       {question.type === "multiple-choice" && (
         <div className="choices" role="group" aria-label="Lựa chọn">
-          {question.choices.map((c, i) => {
+          {choiceOrder.map((i, pos) => {
             const picked = response?.type === "multiple-choice" && response.choice === i;
             const state = answered ? (i === question.answer ? "right" : picked ? "wrong" : "") : "";
             return (
               <button key={i} type="button" className={`choice ${state}`} disabled={answered} lang="en" onClick={() => submit({ type: "multiple-choice", choice: i })}>
-                <span className="choice-key">{String.fromCharCode(65 + i)}</span>
-                {c}
+                <span className="choice-key">{String.fromCharCode(65 + pos)}</span>
+                {question.choices[i]}
               </button>
             );
           })}

@@ -97,3 +97,26 @@ test("real curriculum passes audit and has 60 lessons in 11 modules", () => {
   assert.equal(modules.length, 11);
   assert.deepEqual(auditCurriculum(modules, outline, lessons), []);
 });
+
+test("multiple-choice: correct answer may not stand out by length", async () => {
+  const { choiceBalanceProblems } = await import("../lib/audit");
+  assert.deepEqual(
+    choiceBalanceProblems(["The variance of the estimated coefficients is inflated", "Zero", "Nothing", "Error"], 0).length > 0,
+    true,
+  );
+  assert.deepEqual(
+    choiceBalanceProblems(
+      [
+        "The variance of the estimated coefficients is inflated",
+        "The estimated coefficients are pushed exactly to zero",
+        "The bias of the estimated coefficients grows large",
+        "The residual sum of squares becomes much larger",
+      ],
+      0,
+    ),
+    [],
+  );
+  // đáp án ngắn (số, tên riêng) không bị so độ dài
+  assert.deepEqual(choiceBalanceProblems(["5/12", "5/8", "7/12", "3/10"], 0), []);
+  assert.ok(choiceBalanceProblems(["a", "b", "c"], 0).some((m) => m.includes("exactly 4")));
+});

@@ -34,6 +34,23 @@ Quy tắc:
 | `quiz` | 6–8 câu, trộn dạng: multiple-choice, true-false-not-given, cloze, match-term, short-summary |
 | `glossary` | 8–10 thuật ngữ; `exampleSentence` là một câu **nguyên văn** trong reading và chứa thuật ngữ |
 
+### Câu trắc nghiệm (multiple-choice) theo kiểu IELTS
+
+Đề IELTS không có phương án "vô lý". Phương án sai được dựng để **người đọc lướt chọn nhầm**, chỉ người hiểu đúng câu văn mới loại được. Mỗi câu có **đúng 4 phương án**, cùng dạng ngữ pháp, độ dài tương đương. Mỗi phương án sai dùng một trong các bẫy sau:
+
+| Bẫy | Cách dựng | Ví dụ (bài 6) |
+|---|---|---|
+| **Trùng từ khoá** | dùng lại từ có trong bài nhưng sai quan hệ | "the philosophy of decision theory" (có trong bài, nhưng không phải chỗ Bayes updating quan trọng nhất) |
+| **Đảo chiều / đảo quan hệ** | đổi nguyên nhân ↔ kết quả, A ↔ B | "The probability of an effect given its cause" |
+| **Phóng đại / sai phạm vi** | some → all, often → always, may → will | "are always associated with …" |
+| **Đúng nhưng không trả lời câu hỏi** | một ý có trong bài nhưng là bước khác, đối tượng khác | bước 1 của bootstrap khi câu hỏi hỏi bước 2 |
+| **Nhầm thực thể / con số** | gán cho người, năm, con số khác xuất hiện trong bài | "Leo Breiman" thay vì "Tin Kam Ho" |
+| **Hiểu lầm phổ biến** | lỗi sinh viên hay mắc trong lĩnh vực | "the probability that the null hypothesis is correct" cho p-value |
+
+Không dùng: phương án hài hước hoặc rõ là sai ("Computers did not exist"), "all/none of the above", từ tuyệt đối (always, never) chỉ xuất hiện ở phương án sai, đáp án đúng chép nguyên văn từ bài trong khi phương án sai thì không. Đáp án đúng nên **diễn đạt lại** (paraphrase) bài đọc.
+
+`npm run content:audit` kiểm tra tự động: đủ 4 phương án, không trùng, và với đáp án dài hơn 3 từ thì đáp án đúng không dài hơn trung bình phương án sai quá 35%, phương án sai ngắn nhất không ngắn hơn 60% đáp án đúng. Giao diện tự xáo thứ tự phương án (cố định theo từng câu), nên trong file cứ để đáp án đúng ở `answer: 0`.
+
 Mọi `evidence` phải là đoạn **nguyên văn** trong readings (so khớp sau khi gộp khoảng trắng). Câu T/F/NG "not given" chỉ dùng khi đoạn văn thật sự không đề cập.
 
 ## 3. Kiểm tra
