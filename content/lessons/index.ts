@@ -34,6 +34,12 @@ import { lesson32 } from "./32-alignment-rlhf-dpo";
 import { lesson33 } from "./33-rag-vector-search";
 import { lesson34 } from "./34-agents-tool-use";
 import { lesson35 } from "./35-evaluation-hallucination";
+import { lesson36 } from "./36-financial-markets";
+import { lesson37 } from "./37-returns-compounding";
+import { lesson38 } from "./38-risk-volatility";
+import { lesson39 } from "./39-risk-adjusted-performance";
+import { lesson40 } from "./40-portfolio-theory";
+import { lesson41 } from "./41-capm-factor-models";
 
 // Bài đã soạn. Thêm bài mới: tạo file NN-<id>.ts rồi import vào đây (giữ thứ tự số bài).
 export const lessons: Lesson[] = [
@@ -72,4 +78,10 @@ export const lessons: Lesson[] = [
   lesson33,
   lesson34,
   lesson35,
+  lesson36,
+  lesson37,
+  lesson38,
+  lesson39,
+  lesson40,
+  lesson41,
 ];

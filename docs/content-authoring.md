@@ -116,9 +116,17 @@ Thêm bài vào `content/lessons/index.ts`. Mở bài trong trình duyệt, đi 
 | 2408.06361 | Ding et al. — khảo sát LLM agent trong giao dịch (đã dùng ở bài 34) | 34 |
 | 2609.04806 | Li & Liu — ảo giác con số sau fine-tune tài chính; CC BY-SA (đã dùng ở bài 35) | 35 |
 | 2605.29523 | Cho et al. — K-FinHallu, phát hiện hallucination RAG tài chính (đã dùng ở bài 35) | 35 |
+| 2601.08896 | Malla et al. — XGBoost dự báo lợi suất log chỉ số NEPSE, walk-forward (đã dùng ở bài 37) | 37, 47 |
+| 2503.23221 | Rubilar-Torrealba et al. — mô hình hoá kỷ lục maximum drawdown (đã dùng ở bài 39) | 39 |
+| 2202.09939 | Uchiyama & Nakagawa — danh mục đa dạng hoá rủi ro theo nhân tố (đã dùng ở bài 40) | 40 |
+| 2112.03170 | Zhang et al. — FF năm nhân tố trên A-share (đã dùng ở bài 41) | 41, 55 |
+| 2009.12129 | Chen, Chen & Härdle — ARIMA-GARCH cho họ chỉ số CRIX | 47, 48 |
+| 2404.16449 | Phân tích hiệu quả thị trường bằng bộ lọc Kalman (có thị trường Việt Nam) | 52 |
 
 Sách **Dive into Deep Learning** (d2l-ai/d2l-en, văn bản CC BY-SA 4.0; tác giả Aston Zhang, Zachary C. Lipton, Mu Li, Alexander J. Smola) dùng làm nguồn mức A thứ hai cho các bài học sâu và NLP: lấy file markdown trong repo, bỏ khối code, `:cite:` và `:numref:`, ghi rõ việc đã làm vào `note`.
 
 Tài liệu **Hugging Face Transformers** (huggingface/transformers, Apache-2.0) dùng cho các bài NLP/LLM: lấy file trong `docs/source/en/`, bỏ liên kết, khối code, thẻ `<Youtube>`, khung TIP/WARNING.
 
 Tài liệu **PEFT**, **TRL** và **smolagents** (huggingface/peft, huggingface/trl, huggingface/smolagents — đều Apache-2.0) dùng cho module 6. Một số trang docs trích lại abstract của paper gốc (LoRA, DPO): **không** dùng phần trích đó, vì giấy phép của paper không đi theo giấy phép của docs.
+
+Module 7 dùng thêm tài liệu **PyPortfolioOpt** (robertmartin8/PyPortfolioOpt, MIT, tác giả Robert Andrew Martin) và README **QuantStats** (ranaroussi/quantstats, Apache-2.0). Trang investor.gov không dùng vì chưa xác minh được tuyên bố bản quyền.
