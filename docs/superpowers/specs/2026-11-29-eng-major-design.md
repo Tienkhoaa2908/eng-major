@@ -1,6 +1,6 @@
 # eng-major — thiết kế v1
 
-Trạng thái: **chờ người dùng duyệt** · 29/11/2026
+Trạng thái: **đã duyệt** · 29/11/2026
 
 ## 1. Mục đích
 
