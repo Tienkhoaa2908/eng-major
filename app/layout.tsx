@@ -5,7 +5,9 @@ import "@fontsource/be-vietnam-pro/600.css";
 import "@fontsource/be-vietnam-pro/800.css";
 import "@fontsource/source-serif-4/400.css";
 import "@fontsource/source-serif-4/400-italic.css";
+import "katex/dist/katex.min.css";
 import "./globals.css";
+import { ProgressProvider } from "@/components/progress-provider";
 
 export const metadata: Metadata = {
   title: "eng-major",
@@ -16,29 +18,28 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="vi">
       <body>
-        <a className="skip" href="#main">
-          Bỏ qua tới nội dung
-        </a>
-        <header className="masthead">
-          <Link href="/" className="brand">
-            eng<span aria-hidden="true">/</span>major
-          </Link>
-          <nav aria-label="Chính">
-            <Link href="/library/">Thư viện</Link>
-            <span className="nav-soon" aria-disabled="true" title="Sắp có">
-              Ôn tập
-            </span>
-            <span className="nav-soon" aria-disabled="true" title="Sắp có">
-              Sổ từ
-            </span>
-          </nav>
-        </header>
-        <main id="main">{children}</main>
-        <footer className="footer">
-          <p>
-            Mỗi bài đọc ghi rõ nguồn và giấy phép. Nội dung trích từ Wikipedia theo CC BY-SA 4.0.
-          </p>
-        </footer>
+        <ProgressProvider>
+          <a className="skip" href="#main">
+            Bỏ qua tới nội dung
+          </a>
+          <header className="masthead">
+            <Link href="/" className="brand">
+              eng<span aria-hidden="true">/</span>major
+            </Link>
+            <nav aria-label="Chính">
+              <Link href="/curriculum/">Chương trình</Link>
+              <Link href="/review/">Ôn tập</Link>
+              <Link href="/glossary/">Sổ từ</Link>
+              <Link href="/progress/">Tiến độ</Link>
+            </nav>
+          </header>
+          <main id="main">{children}</main>
+          <footer className="footer">
+            <p>
+              Mỗi đoạn đọc ghi rõ nguồn và giấy phép — xem <Link href="/sources/">trang nguồn</Link>. Tiến độ chỉ lưu trong trình duyệt này.
+            </p>
+          </footer>
+        </ProgressProvider>
       </body>
     </html>
   );

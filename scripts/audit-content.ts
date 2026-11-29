@@ -1,10 +1,11 @@
-import { auditPassages } from "../lib/audit";
-import { passages } from "../content/passages";
+import { auditCurriculum } from "../lib/audit";
+import { lessons, modules, outline } from "../content";
 
-const errors = auditPassages(passages);
+const errors = auditCurriculum(modules, outline, lessons);
 if (errors.length > 0) {
   console.error(`Content audit failed (${errors.length}):`);
   for (const e of errors) console.error(`  - ${e}`);
   process.exit(1);
 }
-console.log(`OK ${passages.length} passage${passages.length === 1 ? "" : "s"}`);
+const readings = lessons.reduce((n, l) => n + l.readings.length, 0);
+console.log(`OK ${modules.length} modules, ${outline.length} outlined lessons, ${lessons.length} authored, ${readings} readings`);

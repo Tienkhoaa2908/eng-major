@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { lessons, outline } from "@/content";
+import { HomeToday } from "@/components/home-today";
 
-// Một câu thật từ bài "The Sharpe ratio" (Wikipedia, CC BY-SA 4.0), chú giải như trong bài học.
+// Một câu thật từ Wikipedia "Sharpe ratio" (CC BY-SA 4.0), chú giải như trong bài học.
 const SPECIMEN: { text: string; gloss?: string }[] = [
   { text: "It is defined as the difference between the returns of the investment and the " },
   { text: "risk-free return", gloss: "lợi suất phi rủi ro" },
@@ -9,26 +11,19 @@ const SPECIMEN: { text: string; gloss?: string }[] = [
   { text: " of the investment returns." },
 ];
 
-const STEPS = [
-  { title: "Xem trước", body: "Đoán nghĩa 5–8 thuật ngữ chính trước khi đọc." },
-  { title: "Đọc", body: "Đọc đoạn văn gốc, chạm vào từ để xem nghĩa Anh và Việt." },
-  { title: "Kiểm tra", body: "Trả lời câu hỏi; mỗi đáp án chỉ ra câu chứng minh trong bài." },
-  { title: "Hiểu", body: "Đọc ghi chú tiếng Việt về kiến thức đằng sau đoạn văn." },
-  { title: "Ôn", body: "Từ đã lưu vào lịch ôn, luôn kèm câu gốc." },
-];
-
 export default function Home() {
+  const authored = outline.filter((o) => lessons.some((l) => l.id === o.id));
   return (
     <>
       <section className="hero">
         <div className="hero-copy">
           <h1>Đọc tài liệu thật. Hiểu cả tiếng Anh lẫn kiến thức.</h1>
           <p className="lede">
-            Mỗi bài là một đoạn trích có nguồn từ paper, docs thư viện hoặc báo cáo tài chính,
-            kèm câu hỏi đọc hiểu và giải thích tiếng Việt cho AI, Data Science và Quant Finance.
+            60 bài từ thống kê, học máy, LLM tới tài chính định lượng. Mỗi bài có ba đoạn trích có nguồn — bách khoa, tài liệu thư viện, paper — kèm câu hỏi đọc hiểu,
+            bài giảng song ngữ và lịch ôn từ vựng.
           </p>
-          <Link className="button" href="/library/">
-            Mở thư viện bài đọc
+          <Link className="button" href="/curriculum/">
+            Xem chương trình học
           </Link>
         </div>
 
@@ -36,7 +31,7 @@ export default function Home() {
           <blockquote lang="en">
             {SPECIMEN.map((part, i) =>
               part.gloss ? (
-                <span className="term" key={i}>
+                <span className="term-spec" key={i}>
                   <span className="term-word">{part.text}</span>
                   <span className="term-gloss" lang="vi">
                     {part.gloss}
@@ -47,23 +42,11 @@ export default function Home() {
               ),
             )}
           </blockquote>
-          <figcaption>
-            Trích từ bài <Link href="/library/">The Sharpe ratio</Link>, Wikipedia, CC BY-SA 4.0
-          </figcaption>
+          <figcaption>Trích Wikipedia, “Sharpe ratio”, CC BY-SA 4.0</figcaption>
         </figure>
       </section>
 
-      <section className="steps" aria-labelledby="steps-title">
-        <h2 id="steps-title">Một bài học gồm năm bước</h2>
-        <ol>
-          {STEPS.map((s) => (
-            <li key={s.title}>
-              <h3>{s.title}</h3>
-              <p>{s.body}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <HomeToday authored={authored} />
     </>
   );
 }
