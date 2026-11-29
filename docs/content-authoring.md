@@ -67,3 +67,11 @@ Thêm bài vào `content/lessons/index.ts`. Mở bài trong trình duyệt, đi 
 | 1904.02101 | Staniak & Biecek — autoEDA (đã dùng ở bài 9) | 9 |
 | 2305.04838 | Kai Ren — kiểm định CAPM, Fama–French trên A-share; CC0 (đã dùng ở bài 10) | 10, 41 |
 | 2601.07131 | Kang — feature engineering thắng học sâu khi dự báo dòng tiền (đã dùng ở bài 11) | 11, 55 |
+| 2512.06932 | Albelali & Ahmed — rò rỉ dữ liệu khi tạo cửa sổ chuỗi thời gian; CC0 (đã dùng ở bài 12) | 12, 14 |
+| 2501.03938 | Jacquier et al. — Sharpe trong mẫu và ngoài mẫu, overfitting (đã dùng ở bài 13) | 13, 57 |
+| 2512.12924 | Deep et al. — walk-forward 34 giai đoạn, p = 0.34 (đã dùng ở bài 14) | 14, 56 |
+| 2506.02703 | Hayat & Magnier — rò rỉ và thao túng recall trong phát hiện gian lận; CC0 (đã dùng ở bài 15) | 15 |
+| 2212.12051 | Alanis et al. — dự báo phá sản, gradient boosted trees (đã dùng ở bài 16) | 16 |
+| 1803.09514 | Sharma et al. — phân cụm cổ phiếu bằng KPCA/FPCA (đã dùng ở bài 17) | 17, 54 |
+| 2602.00080 | Sheppert — GT-Score chống overfitting chiến lược | 57 |
+| 2608.26106 | Chen — dự báo hướng SPY, walk-forward, XGBoost vs logistic | 15, 56 |
