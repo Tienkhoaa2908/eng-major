@@ -75,10 +75,10 @@ Thêm bài vào `content/lessons/index.ts`. Mở bài trong trình duyệt, đi 
 | 2102.12736 | Blanchet et al. — điền giá trị thiếu cho lợi suất, look-ahead bias, posterior Bayes (đã dùng ở bài 8) | 8 |
 | 2504.12266 | Pareek & Ghosh — copula động cho tối ưu danh mục, đuôi dày | 40 |
 | 2404.11722 | He et al. — bid–ask spread, đuôi dày, ARMA-GARCH (đã dùng ở bài 51) | 48, 51 |
-| 2511.08571 | Singha et al. — trend/momentum trên futures vàng, walk-forward, Kelly, chi phí (đã dùng ở bài 4) | 53, 56 |
+| 2511.08571 | Singha et al. — trend/momentum trên futures vàng, walk-forward, Kelly, chi phí (đã dùng ở bài 4 và capstone bài 60) | 4, 60 |
 | 2608.27734 | Gençay — đánh giá trung thực chiến lược do LLM tìm, look-ahead, deflated Sharpe (đã dùng ở bài 57) | 35, 57 |
 | 2611.14539 | Gençay — deflation trong vòng tìm kiếm, overfitting backtest (đã dùng ở bài 57) | 57 |
-| 2603.02357 | Liu & Luger — VaR dựa trên phân vị | 59 |
+| 2603.02357 | Liu & Luger — VaR và ES dựa trên phân vị (đã dùng ở bài 59) | 59 |
 | 2302.08829 | Smerlak — Sharpe và đuôi dày (đã dùng ở bài 2) | 39 |
 | 2105.00121 | Lee et al. — Lux, trực quan hoá trong dataframe (đã dùng ở bài 7) | 7, 9 |
 | 1904.02101 | Staniak & Biecek — autoEDA (đã dùng ở bài 9) | 9 |
@@ -132,6 +132,7 @@ Thêm bài vào `content/lessons/index.ts`. Mở bài trong trình duyệt, đi 
 | 2611.06919 | de Freitas et al. — phân rã lợi suất, alpha trên thị trường Brazil (đã dùng ở bài 55) | 55 |
 | 2611.18934 | Zhang — kiểm toán bằng chứng của 91 paper giao dịch bằng LLM (đã dùng ở bài 56) | 56, 60 |
 | 2609.28090 | Ulesov et al. — LLM có phát hiện được backtest gian lận không | 57, 60 |
+| 2508.18868 | Lillo, Mazzarisi & Tsaknaki — rủi ro ước lượng trong Kelly (đã dùng ở bài 59) | 59 |
 | 2110.09489 | Nybo — GARCH hay ANN theo mức biến động của ngành (đã dùng ở bài 48) | 48 |
 | 2402.06642 | Zhao et al. — GARCH-NN, đưa stylized facts vào mạng nơ-ron (đã dùng ở bài 48) | 48 |
 | 2512.12420 | Lucius et al. — deep hedging bằng RL, có chi phí giao dịch (đã dùng ở bài 50) | 50, 60 |
@@ -148,4 +149,6 @@ Module 7 dùng thêm tài liệu **PyPortfolioOpt** (robertmartin8/PyPortfolioOp
 
 Module 8 dùng phương pháp luận đường cong lợi suất của **Bộ Tài chính Mỹ** (tác phẩm của chính phủ Mỹ, public domain) và docstring **scipy.stats.qmc** (scipy/scipy, BSD-3-Clause).
 
-Module 9 dùng `docs/source/tsa.rst` của **statsmodels** (BSD-3-Clause) và trang giới thiệu của thư viện **arch** (bashtage/arch, giấy phép NCSA / University of Illinois, tác giả Kevin Sheppard). Module 10 dùng README **Alphalens** (quantopian/alphalens, Apache-2.0) và docstring hàm `coint` của **statsmodels** (BSD-3-Clause). Bài 49 và 50 chỉ dùng Wikipedia vì không tìm được paper CC về hợp đồng tương lai phù hợp trình độ; bài 50 thêm abstract 2512.12420.
+Module 9 dùng `docs/source/tsa.rst` của **statsmodels** (BSD-3-Clause) và trang giới thiệu của thư viện **arch** (bashtage/arch, giấy phép NCSA / University of Illinois, tác giả Kevin Sheppard). Module 11 dùng lại mục 'A note on shuffling' trong tài liệu cross-validation của **scikit-learn** (BSD-3-Clause) cho bài 58; bài 60 đọc lại trọn abstract 2511.08571 (bài 4) để phản biện theo IMRaD.
+
+Module 10 dùng README **Alphalens** (quantopian/alphalens, Apache-2.0) và docstring hàm `coint` của **statsmodels** (BSD-3-Clause). Bài 49 và 50 chỉ dùng Wikipedia vì không tìm được paper CC về hợp đồng tương lai phù hợp trình độ; bài 50 thêm abstract 2512.12420.

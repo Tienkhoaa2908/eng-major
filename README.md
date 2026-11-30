@@ -10,7 +10,7 @@ Không đăng nhập, không database, không gọi LLM lúc chạy: nội dung 
 
 ## Trạng thái
 
-Khung đầu tiên: schema nội dung, script audit, 1 bài mẫu (Sharpe ratio), trang chủ và thư viện. Trang đọc, câu hỏi, ôn tập FSRS và sổ từ là các bước tiếp theo — xem [thiết kế](docs/superpowers/specs/2026-11-29-eng-major-design.md).
+Đủ **60 bài / 11 module** (AI–ML, NLP–LLM, Quant Finance), mỗi bài có: mục tiêu, khởi động, 3–7 bài đọc có nguồn và giấy phép, bài giảng song ngữ Việt/Anh (ví dụ số có lời giải, code Python, liên hệ dự án VN30F), kỹ năng đọc, 8 câu kiểm tra và 10 thuật ngữ đưa vào ôn tập FSRS. Câu trắc nghiệm theo kiểu IELTS: 4 phương án dài tương đương, phương án sai là bẫy có lý (đảo quan hệ, phóng đại, đúng nhưng không liên quan…) và được audit tự động kiểm độ dài. Xem [chương trình](docs/curriculum.md) và [quy trình soạn bài](docs/content-authoring.md).
 
 ## Chạy trên máy
 
@@ -24,11 +24,11 @@ npm run dev            # http://localhost:3000
 npm run build          # xuất tĩnh vào out/ (tự chạy audit trước)
 ```
 
-## Thêm bài đọc
+## Thêm hoặc sửa bài
 
-1. Tạo `content/passages/<id>.ts` theo kiểu `Passage` trong [`lib/content-types.ts`](lib/content-types.ts), thêm vào `content/passages/index.ts`.
-2. Ghi đủ `source` (url, tác giả, giấy phép, mức dùng A/B/C, ngày lấy). Xem quy tắc ở [docs/research/sources.md](docs/research/sources.md): mức B tối đa 120 từ, mức C chỉ để link.
-3. `exampleSentence` của thuật ngữ và `evidence` của câu hỏi phải chép nguyên văn từ `text`.
+1. Bài nằm ở `content/lessons/NN-<id>.ts` theo kiểu `Lesson` trong [`lib/content-types.ts`](lib/content-types.ts); đăng ký trong `content/lessons/index.ts`.
+2. Mỗi bài đọc ghi đủ `source` (url, tác giả, giấy phép, mức dùng A/B/C, ngày lấy). Quy tắc ở [docs/research/sources.md](docs/research/sources.md) và [docs/content-authoring.md](docs/content-authoring.md).
+3. `exampleSentence` của thuật ngữ và `evidence` của câu hỏi phải chép nguyên văn từ bài đọc.
 4. `npm run content:audit` phải báo `OK`.
 
 ## Tài liệu

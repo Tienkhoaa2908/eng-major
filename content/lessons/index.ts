@@ -56,6 +56,9 @@ import { lesson54 } from "./54-pairs-trading-cointegration";
 import { lesson55 } from "./55-alpha-research-factors";
 import { lesson56 } from "./56-backtesting-costs";
 import { lesson57 } from "./57-backtest-overfitting";
+import { lesson58 } from "./58-ml-for-finance-leakage";
+import { lesson59 } from "./59-risk-management-var-kelly";
+import { lesson60 } from "./60-execution-capstone";
 
 // Bài đã soạn. Thêm bài mới: tạo file NN-<id>.ts rồi import vào đây (giữ thứ tự số bài).
 export const lessons: Lesson[] = [
@@ -116,4 +119,7 @@ export const lessons: Lesson[] = [
   lesson55,
   lesson56,
   lesson57,
+  lesson58,
+  lesson59,
+  lesson60,
 ];
