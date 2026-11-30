@@ -12,6 +12,8 @@ Không đăng nhập, không database, không gọi LLM lúc chạy: nội dung 
 
 Đủ **60 bài / 11 module** (AI–ML, NLP–LLM, Quant Finance), mỗi bài có: mục tiêu, khởi động, 3–7 bài đọc có nguồn và giấy phép, bài giảng song ngữ Việt/Anh (ví dụ số có lời giải, code Python, liên hệ dự án VN30F), kỹ năng đọc, 8 câu kiểm tra và 10 thuật ngữ đưa vào ôn tập FSRS. Câu trắc nghiệm theo kiểu IELTS: 4 phương án dài tương đương, phương án sai là bẫy có lý (đảo quan hệ, phóng đại, đúng nhưng không liên quan…) và được audit tự động kiểm độ dài. Xem [chương trình](docs/curriculum.md) và [quy trình soạn bài](docs/content-authoring.md).
 
+Ngoài thẻ FSRS, trang `/review/games` có 5 trò ôn từ (Ghép cặp, Sút penalty, Lật chữ, Cái gì biến mất?, Điền vào câu). Có thể chọn ôn từ trong sổ từ, theo module hoặc theo bài. Đáp án nhiễu ưu tiên từ cùng chủ đề, độ dài gần với đáp án đúng. Sau mỗi lượt có nút chơi lại các từ sai, và kỷ lục được lưu trong trình duyệt. Trò chơi không ghi vào lịch FSRS.
+
 ## Chạy trên máy
 
 Cần Node.js 24+.
