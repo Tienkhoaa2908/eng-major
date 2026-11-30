@@ -50,6 +50,12 @@ import { lesson48 } from "./48-garch-volatility";
 import { lesson49 } from "./49-futures-options";
 import { lesson50 } from "./50-black-scholes-greeks";
 import { lesson51 } from "./51-market-microstructure";
+import { lesson52 } from "./52-efficient-markets-anomalies";
+import { lesson53 } from "./53-momentum-mean-reversion";
+import { lesson54 } from "./54-pairs-trading-cointegration";
+import { lesson55 } from "./55-alpha-research-factors";
+import { lesson56 } from "./56-backtesting-costs";
+import { lesson57 } from "./57-backtest-overfitting";
 
 // Bài đã soạn. Thêm bài mới: tạo file NN-<id>.ts rồi import vào đây (giữ thứ tự số bài).
 export const lessons: Lesson[] = [
@@ -104,4 +110,10 @@ export const lessons: Lesson[] = [
   lesson49,
   lesson50,
   lesson51,
+  lesson52,
+  lesson53,
+  lesson54,
+  lesson55,
+  lesson56,
+  lesson57,
 ];

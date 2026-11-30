@@ -76,8 +76,8 @@ Thêm bài vào `content/lessons/index.ts`. Mở bài trong trình duyệt, đi 
 | 2504.12266 | Pareek & Ghosh — copula động cho tối ưu danh mục, đuôi dày | 40 |
 | 2404.11722 | He et al. — bid–ask spread, đuôi dày, ARMA-GARCH (đã dùng ở bài 51) | 48, 51 |
 | 2511.08571 | Singha et al. — trend/momentum trên futures vàng, walk-forward, Kelly, chi phí (đã dùng ở bài 4) | 53, 56 |
-| 2608.27734 | Gençay — đánh giá trung thực chiến lược do LLM tìm, look-ahead, deflated Sharpe | 35, 57 |
-| 2611.14539 | Gençay — deflation trong vòng tìm kiếm, overfitting backtest | 57 |
+| 2608.27734 | Gençay — đánh giá trung thực chiến lược do LLM tìm, look-ahead, deflated Sharpe (đã dùng ở bài 57) | 35, 57 |
+| 2611.14539 | Gençay — deflation trong vòng tìm kiếm, overfitting backtest (đã dùng ở bài 57) | 57 |
 | 2603.02357 | Liu & Luger — VaR dựa trên phân vị | 59 |
 | 2302.08829 | Smerlak — Sharpe và đuôi dày (đã dùng ở bài 2) | 39 |
 | 2105.00121 | Lee et al. — Lux, trực quan hoá trong dataframe (đã dùng ở bài 7) | 7, 9 |
@@ -90,8 +90,8 @@ Thêm bài vào `content/lessons/index.ts`. Mở bài trong trình duyệt, đi 
 | 2506.02703 | Hayat & Magnier — rò rỉ và thao túng recall trong phát hiện gian lận; CC0 (đã dùng ở bài 15) | 15 |
 | 2212.12051 | Alanis et al. — dự báo phá sản, gradient boosted trees (đã dùng ở bài 16) | 16 |
 | 1803.09514 | Sharma et al. — phân cụm cổ phiếu bằng KPCA/FPCA (đã dùng ở bài 17) | 17, 54 |
-| 2602.00080 | Sheppert — GT-Score chống overfitting chiến lược | 57 |
-| 2608.26106 | Chen — dự báo hướng SPY, walk-forward, XGBoost vs logistic | 15, 56 |
+| 2602.00080 | Sheppert — GT-Score chống overfitting chiến lược (đã dùng ở bài 57) | 57 |
+| 2608.26106 | Chen — dự báo hướng SPY, walk-forward, XGBoost vs logistic (đã dùng ở bài 56) | 15, 56 |
 | 2506.12543 | Srećković et al. — khoảng cách Adam–SGD và batch size (đã dùng ở bài 19) | 19 |
 | 2302.06112 | Kim et al. — vị trí đặt dropout với batch norm (đã dùng ở bài 20) | 20 |
 | 2611.23723 | Chen et al. — truy xuất biểu đồ giá tương tự, dự báo lợi suất (đã dùng ở bài 21) | 21 |
@@ -124,11 +124,19 @@ Thêm bài vào `content/lessons/index.ts`. Mở bài trong trình duyệt, đi 
 | 2505.08100 | Belenko & Vosorov — rủi ro thanh lý DeFi bằng GBM (đã dùng ở bài 44) | 44 |
 | 2305.02446 | Olofsson, Grafström & Lundström — local pivotal method giảm phương sai; CC0 (đã dùng ở bài 45) | 45, 59 |
 | 2009.12129 | Chen, Chen & Härdle — ARIMA-GARCH cho họ chỉ số CRIX (đã dùng ở bài 47) | 47, 48 |
+| 2012.01160 | Jain et al. — hiệu quả dạng yếu của thị trường Ấn Độ (đã dùng ở bài 52) | 52 |
+| 2205.11122 | Chang et al. — Hurst exponent, momentum và mean reversion (đã dùng ở bài 53) | 53 |
+| 2409.11540 | Chen et al. — LLM ngoại suy lợi suất quá khứ (đã dùng ở bài 53) | 53 |
+| 2609.35359 | Graziano — pairs trading PEP–KO thất bại ngoài mẫu (đã dùng ở bài 54) | 54 |
+| 2412.12458 | Suchato et al. — quá trình Ornstein–Uhlenbeck cho pairs trading; CC0 (đã dùng ở bài 54) | 54 |
+| 2611.06919 | de Freitas et al. — phân rã lợi suất, alpha trên thị trường Brazil (đã dùng ở bài 55) | 55 |
+| 2611.18934 | Zhang — kiểm toán bằng chứng của 91 paper giao dịch bằng LLM (đã dùng ở bài 56) | 56, 60 |
+| 2609.28090 | Ulesov et al. — LLM có phát hiện được backtest gian lận không | 57, 60 |
 | 2110.09489 | Nybo — GARCH hay ANN theo mức biến động của ngành (đã dùng ở bài 48) | 48 |
 | 2402.06642 | Zhao et al. — GARCH-NN, đưa stylized facts vào mạng nơ-ron (đã dùng ở bài 48) | 48 |
 | 2512.12420 | Lucius et al. — deep hedging bằng RL, có chi phí giao dịch (đã dùng ở bài 50) | 50, 60 |
 | 2307.08853 | Ampountolas — ARIMA, ETS-ANN, kNN trên thị trường châu Âu và Bitcoin | 47, 53 |
-| 2404.16449 | Phân tích hiệu quả thị trường bằng bộ lọc Kalman (có thị trường Việt Nam) | 52 |
+| 2404.16449 | Liu & Zhu — hiệu quả thị trường bằng bộ lọc Kalman, có Việt Nam (đã dùng ở bài 52) | 52 |
 
 Sách **Dive into Deep Learning** (d2l-ai/d2l-en, văn bản CC BY-SA 4.0; tác giả Aston Zhang, Zachary C. Lipton, Mu Li, Alexander J. Smola) dùng làm nguồn mức A thứ hai cho các bài học sâu và NLP: lấy file markdown trong repo, bỏ khối code, `:cite:` và `:numref:`, ghi rõ việc đã làm vào `note`.
 
@@ -140,4 +148,4 @@ Module 7 dùng thêm tài liệu **PyPortfolioOpt** (robertmartin8/PyPortfolioOp
 
 Module 8 dùng phương pháp luận đường cong lợi suất của **Bộ Tài chính Mỹ** (tác phẩm của chính phủ Mỹ, public domain) và docstring **scipy.stats.qmc** (scipy/scipy, BSD-3-Clause).
 
-Module 9 dùng `docs/source/tsa.rst` của **statsmodels** (BSD-3-Clause) và trang giới thiệu của thư viện **arch** (bashtage/arch, giấy phép NCSA / University of Illinois, tác giả Kevin Sheppard). Bài 49 và 50 chỉ dùng Wikipedia vì không tìm được paper CC về hợp đồng tương lai phù hợp trình độ; bài 50 thêm abstract 2512.12420.
+Module 9 dùng `docs/source/tsa.rst` của **statsmodels** (BSD-3-Clause) và trang giới thiệu của thư viện **arch** (bashtage/arch, giấy phép NCSA / University of Illinois, tác giả Kevin Sheppard). Module 10 dùng README **Alphalens** (quantopian/alphalens, Apache-2.0) và docstring hàm `coint` của **statsmodels** (BSD-3-Clause). Bài 49 và 50 chỉ dùng Wikipedia vì không tìm được paper CC về hợp đồng tương lai phù hợp trình độ; bài 50 thêm abstract 2512.12420.
